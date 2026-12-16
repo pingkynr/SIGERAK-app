@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SIGERAK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="var(--accent)"/><g stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M24 20v11M24 31l-6 9M24 31l6 9M24 23l-10-8M24 23l10-8"/></g><circle cx="24" cy="13" r="4.2" fill="#fff"/></svg>
+    <div><b>SIGERAK</b><small>Agen cerdas deteksi gerakan pemanasan untuk siswa tunarungu</small></div>
+  </div>
+  <nav role="tablist" aria-label="Menu utama">
+    <button role="tab" data-tab="rep" data-role="all" id="repTab" aria-selected="false">Progres</button>
+    <button role="tab" data-tab="train" data-role="all" aria-selected="true">Latihan</button>
+    <button role="tab" data-tab="lib" data-role="guru" aria-selected="false">Pustaka Gerakan</button>
+    <button role="tab" data-tab="lab" data-role="guru" aria-selected="false">Lab AI</button>
+  </nav>
+  <div class="tools">
+    <button class="ib ic" id="themeBtn" aria-label="Ganti tema terang atau gelap" title="Terang / gelap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="ib ic" id="setBtn" aria-label="Pengaturan" title="Pengaturan" aria-haspopup="dialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="pop card" id="settings" role="dialog" aria-label="Pengaturan" hidden>
+    <div class="row" style="justify-content:space-between"><h3 style="font-size:1.3rem">Pengaturan</h3><button class="ib ic" id="setClose" aria-label="Tutup pengaturan">✕</button></div>
+    <div class="pset"><span class="lbl">Profil</span><div id="profBox" class="prof"></div>
+    <div class="pset" id="secBox" hidden><span class="lbl">Keamanan akun</span><span class="muted pill" id="secInfo">Verifikasi 2 langkah aktif. Rekaman siswa hanya bisa dibuka guru yang lolos verifikasi.</span><button class="btn ghost" id="secBackup" type="button">Buat kode cadangan baru</button></div>
+    <div class="pset"><span class="lbl">Tema</span><span class="seg" id="segTheme"><button data-v="auto">Otomatis</button><button data-v="light">Terang</button><button data-v="dark">Gelap</button></span></div>
+    <div class="pset"><span class="lbl">Ukuran teks</span><div class="row"><button class="ib" id="fsDown" aria-label="Perkecil teks">A−</button><span class="chip" id="fsVal">100%</span><button class="ib" id="fsUp" aria-label="Perbesar teks">A+</button></div></div>
+    <div class="pset"><span class="lbl">Suara (opsional)</span><span class="seg" id="segSnd"><button data-v="off">Mati</button><button data-v="tone">Bunyi</button><button data-v="voice">Bunyi + ucapan</button></span>
+      <label class="row pill" id="volRow" hidden>Volume <input id="vol" type="range" min=".1" max="1" step=".05" aria-label="Volume suara" style="flex:1"></label>
+      <span class="muted pill">Nada pendek dengan pola berbeda: naik = benar, datar = kurang tepat, turun = salah. Warna, tulisan, dan getar tetap aktif.</span></div>
+    <div class="pset"><span class="lbl">Karakter kartun</span><div class="chars" id="charPick"></div></div>
+    <button class="btn ghost" id="logoutBtn" style="width:100%">Keluar dari akun</button>
+  </div>
+</header>
+
+<!-- ============ MASUK ============ -->
+<section id="auth" class="app" style="align-items:center;padding-top:10px">
+  <article class="card pad app" id="authCard" style="width:min(460px,100%);gap:14px">
+    <div><h2 id="authTitle">Masuk ke SIGERAK</h2><p class="muted" id="authSub">Pilih peran lalu masukkan nama pengguna dan kata sandi.</p></div>
+    <div class="seg" id="roleSeg" style="width:100%"><button data-v="siswa" aria-pressed="true" style="flex:1">Saya siswa</button><button data-v="guru" aria-pressed="false" style="flex:1">Saya guru</button></div>
+    <form id="authForm" novalidate class="app" style="gap:10px" autocomplete="off">
+      <label class="app" style="gap:4px" id="fName" hidden><span class="lbl">Nama lengkap</span><input id="aName" class="fld" type="text" maxlength="40"></label>
+      <label class="app" style="gap:4px" id="fCls2" hidden><span class="lbl">Kelas</span><input id="aCls" class="fld" type="text" maxlength="20" placeholder="contoh: 7A"></label>
+      <label class="app" style="gap:4px"><span class="lbl">Nama pengguna</span><input id="aUser" class="fld" type="text" maxlength="24" autocapitalize="none" required></label>
+      <div class="app" style="gap:4px"><label class="lbl" for="aPass">Kata sandi</label>
+        <div class="pw"><input id="aPass" class="fld" type="password" maxlength="40" aria-describedby="pwHint" autocomplete="off"><button type="button" class="eye" id="eyeBtn" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg id="eyeOn" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg id="eyeOff" viewBox="0 0 24 24" aria-hidden="true" hidden><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 4.5c6.5 0 10.5 7.5 10.5 7.5a17 17 0 0 1-3.3 4.2M6.6 6.6A17 17 0 0 0 1.5 12S5.500 19.500 12 19.500a10 10 0 0 0 4.200-.9M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg></button></div>
+        <span class="muted pill" id="pwHint">Minimal 6 karakter.</span></div>
+      <label class="app" style="gap:4px" id="fCls" hidden><span class="lbl">Kode siswa (dari gurumu)</span><input id="aKls" class="fld" type="text" maxlength="16" autocapitalize="characters" placeholder="contoh: KELAS-2627"></label>
+      <label class="app" style="gap:4px" id="fCode" hidden><span class="lbl">Kode guru</span><input id="aCode" class="fld" type="text" maxlength="30"></label>
+      <div class="app" style="gap:6px" id="fCap" hidden><span class="lbl">Kode keamanan (CAPTCHA)</span>
+        <div class="row" style="gap:8px;flex-wrap:nowrap"><img id="capImg" alt="Gambar CAPTCHA berisi 5 huruf atau angka" width="190" height="64" style="border-radius:10px;border:1.5px solid var(--line);background:#f3f6f9;max-width:100%"><button class="btn ghost" id="capRef" type="button" aria-label="Ganti gambar CAPTCHA" title="Ganti gambar">↻</button></div>
+        <input id="aCap" class="fld" type="text" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ketik 5 huruf/angka pada gambar"></div>
+      <div class="status" id="authErr" data-s="wrong" hidden style="padding:10px 14px"></div>
+      <button class="btn pri" id="authBtn" type="submit">Masuk</button>
+    </form>
+    <button class="btn ghost" id="authToggle" type="button">Belum punya akun? Daftar</button>
+    <p class="muted pill" id="authHint">Akun contoh: siswa / siswa123 dan guru / guru123. Kode siswa contoh: KELAS-2627. Akun disimpan di database server. Akun guru wajib verifikasi dua langkah (aplikasi Authenticator), dipasang saat pertama kali masuk.</p>
+  </article>
+  <!-- verifikasi dua langkah guru: kode Authenticator / pemasangan / kode cadangan -->
+  <article class="card pad app" id="tfaCard" hidden style="width:min(460px,100%);gap:14px">
+    <div><h2 id="tfaTitle">Verifikasi dua langkah</h2><p class="muted" id="tfaSub"></p></div>
+    <form id="tfaForm" novalidate class="app" style="gap:10px" autocomplete="off">
+      <div id="tfaSetup" class="app" style="gap:10px" hidden>
+        <div class="row" style="gap:14px;align-items:flex-start">
+          <img id="tfaQr" alt="Kode QR untuk aplikasi Authenticator" width="168" height="168" hidden style="background:#fff;border-radius:10px;padding:6px;image-rendering:pixelated;border:1.5px solid var(--line)">
+          <div class="app" style="gap:4px;min-width:0;flex:1 1 180px"><span class="lbl">Tidak bisa memindai? Ketik kunci ini di aplikasi:</span><code class="kc" id="tfaKey" style="word-break:break-all;font-size:.9rem"></code></div>
+        </div>
+      </div>
+      <div id="tfaBk" class="app" style="gap:10px" hidden>
+        <div id="tfaCodes" class="kc" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;font-size:1.05rem"></div>
+        <button class="btn" id="tfaCopy" type="button">Salin semua kode</button>
+      </div>
+      <label class="app" style="gap:4px" id="tfaCodeF"><span class="lbl" id="tfaCodeL">Kode 6 digit</span><input id="tfaCode" class="fld" type="text" inputmode="text" maxlength="12" autocomplete="one-time-code" spellcheck="false" autocapitalize="none"></label>
+      <div class="status" id="tfaErr" data-s="wrong" hidden style="padding:10px 14px"></div>
+      <button class="btn pri" id="tfaBtn" type="submit">Verifikasi</button>
+    </form>
+    <button class="btn ghost" id="tfaCancel" type="button">Batal, kembali ke halaman masuk</button>
+  </article>
+</section>
+
+<!-- ============ PROGRES / DASBOR ============ -->
+<section id="v-rep" class="app" hidden>
+  <div class="plan"><div><h2 id="repTitle">Progres</h2><p class="muted" id="repSub"></p></div>
+    <div class="row" id="repFilters" hidden><label class="app" style="gap:2px;width:auto"><span class="lbl">Tahun ajaran</span><select id="taSel" class="fld" style="width:auto"></select></label><label class="app" style="gap:2px;width:auto;flex:1 1 220px"><span class="lbl">Cari siswa</span><input id="stuSearch" class="fld" type="search" placeholder="Nama, kode, atau kelas…" autocomplete="off"></label><button class="btn ghost" id="csvBtn" type="button" title="Unduh laporan sesi sesuai filter dalam format CSV" aria-label="Unduh laporan CSV">Unduh CSV</button></div></div>
+  <div class="met" id="repMet"></div>
+  <article class="card pad app" style="gap:12px" id="clsCard" hidden>
+    <div class="row" style="justify-content:space-between"><span class="lbl" id="clsLbl">Kode untuk siswa</span><span class="chip">Kode guru: <b id="tcodeV"></b></span></div>
+    <p class="muted pill">Satu kode untuk semua siswa di tahun ajaran ini. Bagikan ke siswa, lalu mereka mendaftar sendiri dengan kode ini dan mengisi kelasnya. Tahun ajaran berbeda, kode berbeda.</p>
+    <div class="row" style="gap:12px"><code class="kc" id="taCodeV" style="font-size:1.6rem;padding:6px 16px"></code><button class="btn" id="cpCode" type="button">Salin kode</button><button class="btn ghost" id="rgCode" type="button" title="Buat kode baru. Kode lama tidak berlaku lagi untuk pendaftaran.">Ganti kode</button><span class="muted pill" id="taCodeN"></span></div>
+    <form id="addCls" novalidate class="row" autocomplete="off"><input id="cCode" class="fld" placeholder="Atau tulis kode sendiri" maxlength="16" autocapitalize="characters" style="width:220px"><button class="btn ghost" type="submit">Pakai kode ini</button></form>
+    <p class="muted pill" id="clsMsg" aria-live="polite"></p>
+  </article>
+  <article class="card pad app" style="gap:12px" id="repStuCard" hidden>
+    <span class="lbl" id="stuLbl">Daftar siswa</span>
+    <div class="cmwrap"><table class="cm tbl" id="stuTbl"></table></div>
+    <details><summary class="pill" style="cursor:pointer">Tambah siswa manual</summary>
+    <form id="addStu" novalidate class="row" autocomplete="off" style="margin-top:8px"><input id="sName" class="fld" placeholder="Nama siswa" required maxlength="40"><input id="sUser" class="fld" placeholder="Nama pengguna" required maxlength="24" autocapitalize="none"><input id="sCls" class="fld" placeholder="Kelas" maxlength="20" style="width:90px"><input id="sPass" class="fld" type="text" placeholder="Kata sandi (min. 6)" style="width:150px"><button class="btn" type="submit">Tambah</button></form>
+    <form id="carry" novalidate class="row" autocomplete="off" style="margin-top:8px"><select id="carrySel" class="fld" aria-label="Siswa dari tahun lain"></select><input id="carryCls" class="fld" placeholder="Kelas tahun ini" maxlength="20" style="width:130px"><button class="btn ghost" type="submit">Daftarkan ke tahun ini</button></form></details>
+    <p class="muted pill" id="stuMsg" aria-live="polite"></p>
+  </article>
+  <div class="cols">
+    <article class="card pad app" style="gap:10px"><span class="lbl" id="histLbl">Riwayat sesi</span><div class="cmwrap"><table class="cm tbl" id="histTbl"></table></div></article>
+    <article class="card pad app" style="gap:10px"><span class="lbl">Kemiripan rata-rata per gerakan</span><div id="exBars" class="probs"></div></article>
+  </div>
+</section>
+
+<!-- ============ LATIHAN ============ -->
+<section id="v-train" class="app" style="gap:16px">
+  <div class="plan">
+    <div class="app" style="gap:8px">
+      <div class="row" style="justify-content:space-between"><span class="lbl">Pilih paket pemanasan</span><button class="ib ic" id="aboutBtn" aria-label="Tentang SIGERAK dan cara pakai" title="Tentang SIGERAK" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/></svg></button></div>
+      <div class="presets" id="presets"></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <article class="card pane" aria-label="Contoh gerakan">
+      <header><div><span class="lbl" id="exCat">Gerakan</span><h3 id="exName">—</h3></div><div class="row" style="gap:8px"><button class="btn ghost" id="styleBtn" style="padding:6px 12px;font-size:.85rem"></button></div></header>
+      <div class="view" id="coachView">
+        <canvas id="cvStick" aria-label="Animasi stickman contoh gerakan"></canvas>
+        <canvas id="cvCartoon" aria-label="Animasi tokoh kartun contoh gerakan"></canvas>
+        <div class="cue" id="coachCue"></div>
+      </div>
+      <ol class="steps" id="exSteps"></ol>
+      <p class="msg" id="exWhy"></p>
+      <div class="ctl">
+        <button class="btn ghost" id="prevEx" aria-label="Gerakan sebelumnya">◀ Sebelumnya</button>
+        <button class="btn ghost" id="playBtn">Jeda</button>
+        <button class="btn ghost" id="nextEx" aria-label="Gerakan berikutnya">Berikutnya ▶</button>
+        <label class="row pill" style="margin-left:auto">Kecepatan <select id="speed"><option value=".6">Pelan</option><option value="1" selected>Normal</option><option value="1.4">Cepat</option></select></label>
+      </div>
+    </article>
+
+    <article class="card pane" aria-label="Gerakanmu">
+      <header><div><span class="lbl">Kamu</span><h3>Gerakanmu</h3></div><span class="chip" id="srcChip"><i class="dot"></i><span>Belum aktif</span></span></header>
+      <div class="view" id="playerView" style="display:block">
+        <video id="vid" playsinline muted hidden></video>
+        <canvas id="cvPlayer" aria-label="Rangka tubuhmu terdeteksi"></canvas>
+        <span class="tag" id="playerTag">Siap</span>
+        <span class="vbadge" id="vBadge" data-v="rest"></span>
+        <div class="flash" id="flash"></div>
+        <div class="count" id="count" aria-live="assertive"></div>
+        <div class="cue" id="playerCue"></div>
+      </div>
+      <p class="legend3" aria-label="Arti warna setiap sendi stickman"><b>Warna tiap sendi:</b><span><i style="background:var(--good)"></i>✓ Benar</span><span><i style="background:var(--near)"></i>! Kurang tepat</span><span><i style="background:var(--bad)"></i>✕ Salah</span><span><i style="background:var(--none)"></i>• Belum terdeteksi</span></p>
+      <p class="msg" id="camMsg">Nyalakan kamera agar BlazePose membaca gerakanmu, atau coba Mode Demo untuk melihat cara kerjanya tanpa kamera.</p>
+      <div class="ctl">
+        <button class="btn" id="camBtn">Nyalakan kamera</button>
+        <button class="btn ghost" id="demoBtn">Mode Demo</button>
+        <label class="btn ghost" for="vidFile" style="cursor:pointer">Unggah video</label><input type="file" id="vidFile" accept="video/*" hidden>
+        <label class="row pill" id="demoQ" hidden>Gerakan demo <select id="demoQual"><option value="0">Tepat</option><option value="1">Kurang tepat</option><option value="2">Salah</option></select></label>
+      </div>
+    </article>
+  </div>
+
+  <article class="card" aria-live="polite">
+    <div class="fb">
+      <div class="ring" aria-label="Jumlah ulangan">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="var(--surface2)" stroke-width="10"/><circle id="ringArc" cx="50" cy="50" r="43" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="270.2" stroke-dashoffset="270.2"/></svg>
+        <div class="n"><div><span id="repN">0</span>/<span id="repT">5</span><small>ulangan</small></div></div>
+      </div>
+      <div class="status" id="status" data-s="idle">
+        <big id="stBig">Siap?</big>
+        <div id="stSub" class="muted">Tekan “Mulai sesi” untuk memulai hitungan.</div>
+        <div class="bar" id="holdBar"><i id="holdI"></i></div>
+        <div class="row" style="margin-top:8px;justify-content:space-between"><span class="chip">Kemiripan <b id="simN">–</b>%</span><span class="chip" id="detChip">Terdeteksi: –</span></div>
+        <ul id="hints"></ul>
+      </div>
+      <div class="probs">
+        <span class="lbl">Keyakinan model</span>
+        <div id="probs"></div>
+      </div>
+    </div>
+    <div class="sess" id="sess"></div>
+    <div class="row" style="padding:0 16px 16px">
+      <button class="btn pri" id="startBtn">Mulai sesi</button>
+      <label class="row pill">Ulangan per gerakan <select id="repsSel"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option></select></label>
+      <label class="row pill"><input type="checkbox" id="vibe" checked> Getar saat berhasil</label>
+    </div>
+  </article>
+  <article class="card sum" id="sumCard" hidden></article>
+</section>
+
+<!-- ============ PUSTAKA ============ -->
+<section id="v-lib" class="app" hidden>
+  <div class="plan"><div><h2>Pustaka Gerakan Pemanasan</h2><p class="muted">Pilih gerakan yang tampil di paket latihan siswa. Gerakan yang dimatikan tidak muncul di halaman siswa. <b id="libCount"></b></p></div>
+    <div class="row"><span class="seg" id="libCat"></span><button class="btn ghost" id="libAll">Tampilkan semua</button><button class="btn ghost" id="libNone">Sembunyikan semua</button></div></div>
+  <p class="muted pill" id="libMsg" aria-live="polite"></p>
+  <div class="grid" id="libGrid"></div>
+</section>
+
+<!-- ============ LAB AI ============ -->
+<section id="v-lab" class="app" hidden>
+  <div><h2>Lab AI</h2><p class="muted" style="max-width:70ch">Dua klasifikasi dilatih langsung di browser ini. Hasil keduanya digabung untuk menilai gerakan yang sedang kamu lakukan.</p></div>
+  <article class="card pad app" style="gap:14px">
+    <span class="lbl">Alur sistem</span>
+    <div class="pipe"><div><b>Kamera</b>Video webcam siswa</div><i>→</i><div><b>BlazePose</b>33 titik tubuh per frame</div><i>→</i><div><b>13 sendi</b>Kepala, bahu, siku, tangan, pinggul, lutut, kaki</div><i>→</i><div><b>57 fitur</b>Posisi relatif, sudut segmen, jarak antar sendi</div><i>→</i><div><b>RF + SVM</b>Random Forest dan SVM RBF</div><i>→</i><div><b>Umpan balik</b>Warna, angka, getar, petunjuk</div></div>
+  </article>
+  <article class="card pad app" style="gap:14px">
+    <div class="row" style="justify-content:space-between"><span class="lbl">Hasil pengujian model</span><span class="chip" id="trainState">Menyiapkan model…</span></div>
+    <div class="row"><div><span class="lbl">Model yang dipakai pada latihan siswa (pengaturan administrator)</span><br><span class="seg" id="segModel"><button data-v="ens">RF + SVM</button><button data-v="rf">Random Forest</button><button data-v="svm">SVM</button></span></div></div>
+    <div class="bar" id="trainBar" style="margin:0"><i id="trainI"></i></div>
+    <div class="met" id="metrics"></div>
+    <p class="muted pill" id="dataInfo"></p>
+  </article>
+  <div class="cols">
+    <article class="card pad app" style="gap:10px">
+      <div class="row" style="justify-content:space-between"><span class="lbl">Matriks konfusi</span><span class="seg" id="cmModel"><button data-v="ens">RF + SVM</button><button data-v="rf">RF</button><button data-v="svm">SVM</button></span></div>
+      <div class="cmwrap" id="cmWrap"></div>
+      <ol class="legend" id="cmLegend" start="0"></ol>
+    </article>
+    <article class="card pad app" style="gap:12px">
+      <span class="lbl">Rekam data gerakanmu sendiri</span>
+      <p class="muted pill">Data nyata dari kamera (atau mode demo) ditambahkan ke data latih, lalu model dilatih ulang agar cocok dengan postur dan jarak kamera siswa.</p>
+      <div class="row"><select id="recEx" aria-label="Gerakan yang direkam"></select><button class="btn" id="recBtn">Rekam 6 detik</button></div>
+      <div class="bar g" style="margin:0"><i id="recI"></i></div>
+      <div class="muted pill" id="recInfo">Belum ada data rekaman.</div>
+      <div class="row"><button class="btn pri" id="retrainBtn">Latih ulang model</button><button class="btn ghost" id="copyBtn">Salin dataset (JSON)</button><button class="btn ghost" id="clearBtn">Hapus data rekaman</button></div>
+      <p class="muted pill" id="recMsg"></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="abTitle" hidden><article class="card pad app" style="gap:12px;max-width:640px;width:100%;max-height:88vh;overflow:auto">
+  <div class="row" style="justify-content:space-between"><h2 id="abTitle">Tentang SIGERAK</h2><button class="ib ic" data-close aria-label="Tutup">✕</button></div>
+    <p>SIGERAK membantu siswa tunarungu berlatih gerakan pemanasan tanpa petunjuk suara. Semua arahan memakai gambar bergerak, warna, angka, dan getar.</p>
+    <h3 style="font-size:1.2rem">Cara kerja</h3>
+    <p><b>1. Contoh gerakan.</b> Stickman dan tokoh kartun (Sigi dan Rara) memperagakan gerakan dengan animasi yang sama persis.</p>
+    <p><b>2. Membaca tubuh.</b> BlazePose (MediaPipe) mencari 33 titik tubuh dari kamera. SIGERAK memakai 13 titik utama dan mengubahnya menjadi 57 fitur.</p>
+    <p><b>3. Mengenali gerakan.</b> Random Forest dan SVM RBF memberi peluang untuk setiap gerakan. Peluang keduanya dirata-ratakan.</p>
+    <p><b>4. Umpan balik warna.</b> Stickman-mu berwarna <b style="color:var(--good)">hijau ✓ benar</b>, <b style="color:var(--warn)">kuning ! kurang tepat</b>, atau <b style="color:var(--bad)">merah ✕ salah</b>. Anggota tubuh yang salah menyala merah. Ada juga angka kemiripan, hitungan ulangan, dan getar saat berhasil.</p>
+    <h3 style="font-size:1.2rem">Tips memakai kamera</h3>
+    <p>Berdiri 2 sampai 3 meter dari kamera sampai kepala dan kaki terlihat. Gunakan ruangan terang dan pakaian yang kontras dengan dinding. Layar tampil seperti cermin, jadi sisi kiri layar adalah sisi kiri tubuhmu.</p>
+    <p class="muted">Privasi: pada mode kamera, sesi latihan direkam (video dan kerangka gerakan). Rekaman hanya bisa dibuka oleh guru yang masuk dengan verifikasi dua langkah, dan 40 sesi terbaru per siswa disimpan.</p>
+    <p class="muted">Catatan: kamera dan model BlazePose hanya berjalan bila halaman ini dibuka langsung di browser (berkas HTML dibuka dari komputer, atau diunggah ke hosting HTTPS). Di tampilan pratinjau yang membatasi kamera, gunakan Mode Demo.</p>
+  </article></div>
+
+<div class="modal" id="recModal" role="dialog" aria-modal="true" aria-labelledby="rpTitle" hidden><article class="card pad app" style="gap:12px;max-width:900px;width:100%;max-height:92vh;overflow:auto">
+  <div class="row" style="justify-content:space-between"><div><span class="lbl">Rekaman kerangka</span><h2 id="rpTitle" style="font-size:1.5rem"></h2><p class="muted pill" id="rpSub"></p></div><button class="ib ic" data-close aria-label="Tutup rekaman">✕</button></div>
+  <p class="muted" id="rpMsg"></p>
+  <div id="rpBody" class="app" style="gap:12px" hidden>
+    <div class="rpgrid">
+      <div><span class="lbl">Contoh gerakan</span><div class="view rpv"><canvas id="rpCoach" aria-label="Stickman contoh"></canvas></div></div>
+      <div><span class="lbl" id="rpStuL">Siswa (rekaman sendi)</span><div class="view rpv" id="rpView" data-v="rest"><video id="rpVid" muted playsinline hidden aria-label="Video kamera siswa"></video><canvas id="rpStu" aria-label="Stickman berwarna hasil deteksi di atas video siswa"></canvas><span class="vbadge" id="rpBadge" data-v="rest"></span></div></div>
+    </div>
+    <div class="row" style="justify-content:space-between"><b id="rpEx"></b><span class="chip" id="rpTime">0:00</span></div>
+    <canvas id="rpStrip" class="strip" aria-label="Garis waktu warna: hijau benar, kuning kurang tepat, merah salah"></canvas>
+    <input id="rpSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi rekaman" style="width:100%">
+    <div class="row"><button class="btn pri" id="rpPlay">Jeda</button><label class="row pill">Kecepatan <select id="rpSpeed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+    <span class="lbl">Ringkasan per gerakan</span><div id="rpSum" class="app" style="gap:8px"></div>
+  </div>
+</article></div>
+
+<div class="modal" id="mfaModal" role="dialog" aria-modal="true" aria-labelledby="mfaTitle" hidden style="z-index:70"><form id="mfaForm" class="card pad app" novalidate autocomplete="off" style="gap:12px;max-width:420px;width:100%">
+  <div class="row" style="justify-content:space-between"><h2 id="mfaTitle" style="font-size:1.4rem">Verifikasi dua langkah</h2><button type="button" class="ib ic" data-close aria-label="Batal">✕</button></div>
+  <p class="muted" id="mfaSub"></p>
+  <div id="mfaIn" class="app" style="gap:10px">
+    <label class="app" id="mfaPwF" style="gap:4px" hidden><span class="lbl">Kata sandi</span><input id="mfaPw" class="fld" type="password" maxlength="72" autocomplete="current-password"></label>
+    <label class="app" style="gap:4px"><span class="lbl">Kode 6 digit dari Authenticator (atau kode cadangan)</span><input id="mfaCode" class="fld" type="text" maxlength="12" autocomplete="one-time-code" spellcheck="false" autocapitalize="none"></label>
+  </div>
+  <div id="mfaOut" class="app" style="gap:10px" hidden><div id="mfaCodes" class="kc" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;font-size:1.05rem"></div><button class="btn" id="mfaCopy" type="button">Salin semua kode</button></div>
+  <div class="status" id="mfaErr" data-s="wrong" hidden style="padding:10px 14px"></div>
+  <button class="btn pri" id="mfaBtn" type="submit">Verifikasi</button>
+</form></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
