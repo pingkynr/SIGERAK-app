@@ -1,0 +1,10 @@
+{
+  "name": "sigerak-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server API SIGERAK (Node.js + MySQL)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "mysql2": "^3.9.0" }
+}
